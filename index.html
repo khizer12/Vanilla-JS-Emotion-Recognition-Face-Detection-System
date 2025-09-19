@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Face Emotion Tracker</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- load libraries first (defer so they run after DOM ready) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+  <script src="face-api.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-container">
+    <div class="video-card">
+      <video id="video" autoplay muted playsinline></video>
+      <!-- overlay canvas sits on top of the video and is sized programmatically -->
+      <canvas id="overlay" aria-hidden="true"></canvas>
+    </div>
+
+    <div class="side-panel">
+      <div class="chart-container">
+        <h3>Session Emotion Trends</h3>
+        <canvas id="emotionChart"></canvas>
+
+        <div class="legend">
+          <span class="legend-item happy">Happy</span>
+          <span class="legend-item sad">Sad</span>
+          <span class="legend-item angry">Angry</span>
+          <span class="legend-item surprised">Surprised</span>
+          <span class="legend-item neutral">Neutral</span>
+        </div>
+      </div>
+
+      <div class="leaderboard">
+        <h3>Leaderboard</h3>
+        <ul id="leaderboard-list"></ul>
+      </div>
+
+      <div class="mini-charts" id="mini-charts" aria-live="polite"></div>
+    </div>
+  </div>
+</body>
+</html>
